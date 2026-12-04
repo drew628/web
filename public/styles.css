@@ -1,13 +1,20 @@
 :root {
-  --color-ink: #101319;
-  --color-paper: #f6f4f0;
-  --color-steel: #4a4f58;
-  --color-silver: #b9bcc2;
-  --color-grey: #7c818a;
-  --color-near-ink: #171b22;
-  --color-line-dark: #232830;
-  --color-line-light: #dddad4;
-  --color-white: #fff;
+  --color-ink: #0b1113;
+  --color-paper: #e7eeef;
+  --color-steel: #b6c3c7;
+  --color-silver: #b6c3c7;
+  --color-grey: #8a9aa0;
+  --color-near-ink: #11191c;
+  --color-line-dark: rgba(125, 155, 162, 0.22);
+  --color-line-light: rgba(125, 155, 162, 0.22);
+  --color-white: #f3f7f7;
+  --color-bg-soft: #162024;
+  --color-teal: #2b8f86;
+  --color-aqua: #7ee0d4;
+  --color-aqua-dim: rgba(126, 224, 212, 0.14);
+  --color-gold: #c9a96e;
+  --color-gold-soft: #e1cfa3;
+  --color-gold-ink: #1a140c;
   --font-sans: "Montserrat", "Montserrat Fallback", "Avenir Next", "Segoe UI", sans-serif;
   --font-display: "Newsreader", "Newsreader Fallback", "Iowan Old Style", Palatino, Georgia, serif;
   --tracking-label: 0.166em;
@@ -959,3 +966,26 @@ body[data-page="firm"] .hero-split .display { max-width: 720px; }
   .among { border-left: 0; padding-left: 0; }
   .areas { grid-template-columns: 1fr 1fr; }
 }
+
+/* Palette: Written Rule draft colours on dark ink. Colour-only overrides. */
+body, .band { background: var(--color-ink); color: var(--color-paper); }
+.h2, .cases h3 a, .inline-links a, .row-link, .story:hover p, .form input, .form textarea { color: var(--color-paper); }
+.cases li { border-top-color: var(--color-teal); }
+.label { color: var(--color-aqua); }
+.fold-copy .label, .footer-col .label, .form label { color: var(--color-aqua); }
+.site-nav a[aria-current="page"] { color: var(--color-aqua); }
+a:hover, .row-link:hover, .cases h3 a:hover, .story:hover h3 { color: var(--color-aqua); }
+.btn { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-gold-ink); }
+.btn:hover { background: var(--color-gold-soft); border-color: var(--color-gold-soft); color: var(--color-gold-ink); }
+.btn-ghost { background: transparent; border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
+.btn-ghost:hover { background: var(--color-aqua-dim); border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
+.band.near, .sheet, .area-card { background: var(--color-near-ink); }
+.slab, .diagram { background: var(--color-bg-soft); }
+.form input, .form textarea { border-color: rgba(125, 155, 162, 0.38); }
+/* Contrast on dark: remap inline legacy greys/paper to the dark palette. */
+[style*="color:#4a4f58"] { color: var(--color-steel) !important; }
+.label[style*="color:#4a4f58"], .label[style*="color:#7c818a"] { color: var(--color-aqua) !important; }
+[style*="color:#7c818a"] { color: var(--color-grey) !important; }
+[style*="color:#b9bcc2"] { color: var(--color-silver) !important; }
+[style*="color:#f6f4f0"] { color: var(--color-paper) !important; }
+[style*="background:#dddad4"], [style*="background:#4a4f58"] { background: var(--color-bg-soft) !important; }
