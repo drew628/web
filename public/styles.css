@@ -1,14 +1,14 @@
 :root {
   --color-ink: #0b1113;
-  --color-paper: #e7eeef;
-  --color-steel: #b6c3c7;
-  --color-silver: #b6c3c7;
-  --color-grey: #8a9aa0;
+  --color-paper: #f6f4f0;
+  --color-steel: #4a4f58;
+  --color-silver: #b9bcc2;
+  --color-grey: #7c818a;
   --color-near-ink: #11191c;
   --color-line-dark: rgba(125, 155, 162, 0.22);
-  --color-line-light: rgba(125, 155, 162, 0.22);
-  --color-white: #f3f7f7;
-  --color-bg-soft: #162024;
+  --color-line-light: #dddad4;
+  --color-white: #fff;
+  --color-on-dark: #e7eeef;
   --color-teal: #2b8f86;
   --color-aqua: #7ee0d4;
   --color-aqua-dim: rgba(126, 224, 212, 0.14);
@@ -209,7 +209,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(16, 19, 25, 0.2), rgba(16, 19, 25, 0.55)),
+    linear-gradient(180deg, rgba(11, 17, 19, 0.2), rgba(11, 17, 19, 0.55)),
     radial-gradient(120% 80% at 70% 40%, #3a414c 0%, #1a1e26 42%, #101319 78%);
 }
 
@@ -218,13 +218,13 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(16, 19, 25, 0.55) 0, rgba(16, 19, 25, 0.8) 96px);
+    linear-gradient(180deg, rgba(11, 17, 19, 0.55) 0, rgba(11, 17, 19, 0.8) 96px);
 }
 
 .fold-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 19, 25, 0.55) 0, rgba(16, 19, 25, 0.8) 96px);
+  background: linear-gradient(180deg, rgba(11, 17, 19, 0.55) 0, rgba(11, 17, 19, 0.8) 96px);
 }
 
 .fold-grid {
@@ -355,7 +355,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .vantage {
   height: 420px;
   background:
-    linear-gradient(180deg, rgba(16, 19, 25, 0.05), rgba(16, 19, 25, 0.45)),
+    linear-gradient(180deg, rgba(11, 17, 19, 0.05), rgba(11, 17, 19, 0.45)),
     linear-gradient(90deg, #8d929a 0%, #c5c8cc 18%, #6e747c 18%, #6e747c 22%, #b7bcc2 22%, #9aa0a8 100%);
 }
 
@@ -723,7 +723,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   }
   .fold { min-height: 635px; }
   .fold-media::after, .fold-shade {
-    background: linear-gradient(90deg, var(--color-ink) 8%, rgba(16, 19, 25, 0.8) max(42%, 720px), rgba(16, 19, 25, 0.28) 100%);
+    background: linear-gradient(90deg, var(--color-ink) 8%, rgba(11, 17, 19, 0.8) max(42%, 720px), rgba(11, 17, 19, 0.28) 100%);
   }
   .fold-grid { min-height: 635px; }
   .fold-copy {
@@ -770,7 +770,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .site-nav { display: flex; }
   .menu-btn { display: none; }
   .fold-shade {
-    background: linear-gradient(90deg, var(--color-ink) 8%, rgba(16, 19, 25, 0.72) 42%, rgba(16, 19, 25, 0.28) 100%);
+    background: linear-gradient(90deg, var(--color-ink) 8%, rgba(11, 17, 19, 0.72) 42%, rgba(11, 17, 19, 0.28) 100%);
   }
 }
 
@@ -967,25 +967,20 @@ body[data-page="firm"] .hero-split .display { max-width: 720px; }
   .areas { grid-template-columns: 1fr 1fr; }
 }
 
-/* Palette: Written Rule draft colours on dark ink. Colour-only overrides. */
-body, .band { background: var(--color-ink); color: var(--color-paper); }
-.h2, .cases h3 a, .inline-links a, .row-link, .story:hover p, .form input, .form textarea { color: var(--color-paper); }
+/* Palette: Written Rule accents. Light sections keep light backgrounds; dark areas use the ink palette. */
+.label { color: var(--color-teal); }
 .cases li { border-top-color: var(--color-teal); }
-.label { color: var(--color-aqua); }
-.fold-copy .label, .footer-col .label, .form label { color: var(--color-aqua); }
-.site-nav a[aria-current="page"] { color: var(--color-aqua); }
-a:hover, .row-link:hover, .cases h3 a:hover, .story:hover h3 { color: var(--color-aqua); }
+.inline-links a, .cases h3 a:hover, .row-link:hover, .story:hover h3 { color: var(--color-teal); }
 .btn { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-gold-ink); }
 .btn:hover { background: var(--color-gold-soft); border-color: var(--color-gold-soft); color: var(--color-gold-ink); }
-.btn-ghost { background: transparent; border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
-.btn-ghost:hover { background: var(--color-aqua-dim); border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
-.band.near, .sheet, .area-card { background: var(--color-near-ink); }
-.slab, .diagram { background: var(--color-bg-soft); }
-.form input, .form textarea { border-color: rgba(125, 155, 162, 0.38); }
-/* Contrast on dark: remap inline legacy greys/paper to the dark palette. */
-[style*="color:#4a4f58"] { color: var(--color-steel) !important; }
-.label[style*="color:#4a4f58"], .label[style*="color:#7c818a"] { color: var(--color-aqua) !important; }
-[style*="color:#7c818a"] { color: var(--color-grey) !important; }
-[style*="color:#b9bcc2"] { color: var(--color-silver) !important; }
-[style*="color:#f6f4f0"] { color: var(--color-paper) !important; }
-[style*="background:#dddad4"], [style*="background:#4a4f58"] { background: var(--color-bg-soft) !important; }
+.btn-ghost { background: transparent; border-color: var(--color-teal); color: var(--color-teal); }
+.btn-ghost:hover { background: rgba(43, 143, 134, 0.08); border-color: var(--color-teal); color: var(--color-teal); }
+
+/* Dark areas */
+.site-header, .fold, .band.ink, .band.near, .band-flush, .menu, .consent a, .h2.on-dark, .display { color: var(--color-on-dark); }
+.site-header .label, .fold .label, .band.ink .label, .band.near .label, .band-flush .label, .site-footer .label, .menu .label, .consent .label, .hero-split .label { color: var(--color-aqua); }
+.site-nav a[aria-current="page"], .footer-col a:hover { color: var(--color-aqua); }
+.site-header .btn-ghost, .fold .btn-ghost, .band.ink .btn-ghost, .band.near .btn-ghost, .band-flush .btn-ghost, .site-footer .btn-ghost, .menu .btn-ghost, .consent .btn-ghost, .hero-split .btn-ghost { border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
+.site-header .btn-ghost:hover, .fold .btn-ghost:hover, .band.ink .btn-ghost:hover, .band.near .btn-ghost:hover, .band-flush .btn-ghost:hover, .site-footer .btn-ghost:hover, .menu .btn-ghost:hover, .consent .btn-ghost:hover, .hero-split .btn-ghost:hover { background: var(--color-aqua-dim); border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
+/* Eyebrows carrying the legacy inline grey take the teal accent. */
+.label[style*="color:#4a4f58"], .label[style*="color:#7c818a"] { color: var(--color-teal) !important; }
