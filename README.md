@@ -1,6 +1,6 @@
-# Kadenwood site
+# Trend King site
 
-A static recreation of the public Kadenwood Group website, built from a Craft Anything capture. Source pages live in `pages/` and `partials/`; a small Node script (`build.mjs`) writes the finished site into `dist/`. No npm packages are required.
+A static site for Trend King, a rules-based trend-following method published as software and education. Source pages live in `pages/` and `partials/`; a small Node script (`build.mjs`) writes the finished site into `dist/`. No npm packages are required.
 
 ## Build
 

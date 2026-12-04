@@ -35,6 +35,10 @@ function shell(meta, body) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${meta.title}</title>
   <meta name="description" content="${meta.description}">
+  <meta property="og:title" content="${meta.title}">
+  <meta property="og:description" content="${meta.description}">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
@@ -69,32 +73,32 @@ for (const file of files) {
 }
 
 const stubs = [
-  ["advisory/sell-side-ma/index.html", "Sell-side M&A", "Strategic sales, targeted processes, and management buyouts for founder- and family-owned businesses. Preparation first: most of the price is set before a buyer sees the book."],
-  ["advisory/buy-side-ma/index.html", "Buy-side M&A", "Origination, approach, and negotiation for acquirers growing by acquisition, including the diligence a seller's process leaves little room to do properly."],
-  ["advisory/special-situations/index.html", "Special situations", "Balance-sheet repair, restructuring, and distressed transactions, for businesses where the capital structure rather than the operation is the binding constraint."],
-  ["advisory/debt-advisory/index.html", "Debt advisory", "Senior, unitranche, mezzanine, and structured facilities: arranged, refinanced, or repaired. The credit case is built before the first conversation with a lender."],
-  ["advisory/equity-capital/index.html", "Equity capital", "Minority and growth capital, sponsor equity, and co-investment. Valuation is built from peers, cost of capital, and scenarios."],
-  ["advisory/capital-formation/index.html", "Capital formation", "Advisory for general partners raising limited partner capital: first-time and successor funds, continuation vehicles, and co-investment."],
-  ["advisory/divestitures/index.html", "Divestitures", "Sales of a division, product line, or asset by a corporate parent, scoped around the separation questions that decide whether a buyer can underwrite what is left."],
-  ["reviews/index.html", "Reviews", "Published conversations and credentials, stated in the clients' own words where they have agreed to be named."],
-  ["reviews/interviews/index.html", "Case studies", "A short list of named engagements. Most of the work stays with the parties who own it."],
-  ["reviews/interviews/andean-precious-metals/index.html", "Andean Precious Metals", "Advised on a $40 million refinancing with a three-month execution timeline."],
-  ["reviews/interviews/ashley-black/index.html", "Ashley Black", "Advised on a $10 million financing with a two-month execution timeline, now funded."],
-  ["reviews/interviews/doosan-gridtech/index.html", "Doosan GridTech", "Sell-side advice through a complex carve-out."],
-  ["press/index.html", "Press", "Announcements and press releases."],
-  ["careers/index.html", "Careers", "The people in the first meeting are the people who run the work. Open roles are listed here when they exist."],
-  ["contact/index.html", "Contact", "Vancouver, 885 West Georgia Street, 20th Floor, +1 (778) 200-3398. New York, 745 Fifth Avenue, 5th Floor, +1 (646) 224-6922."],
-  ["disclosures/index.html", "Disclosures", "Securities activities are conducted only through the registered entities named on this site. United States: Enclave Capital LLC. Canada: Parvis Investment Services Inc."],
-  ["terms/index.html", "Terms of Use", "Use of this site is subject to these terms. Nothing here is an offer to sell or a solicitation to buy securities."],
-  ["privacy/index.html", "Privacy Policy", "Analytics measure which pages are read. Advertising tags measure the firm's own outreach. You can opt out from the notice on any page."],
-  ["fraud-notice/index.html", "Fraud Notice", "The firm will not ask you to move money, buy a gift card, or share a password by unexpected message. Confirm any request by calling a published office number."],
+  ["advisory/sell-side-ma/index.html", "The trend filter", "Long trades are considered only when the close is above the 200-day average. If it is not, the setup is skipped. Trend King does not call bottoms."],
+  ["advisory/buy-side-ma/index.html", "Entry on strength", "Entry is the first touch of a completed calendar-month high aged 20 to 365 days, with the close above the 200-day average. Published rules cost the trades that do not fit."],
+  ["advisory/special-situations/index.html", "Units and the cap", "Risk is 3% of equity per unit, up to four units, with a 150% exposure cap. Adds are taken only after the market has moved in the trade's favour."],
+  ["advisory/debt-advisory/index.html", "The shared stop", "The initial stop is 6.5 times the 180-day average true range. The trail is a 10.5 times ATR(180) chandelier. One shared ratcheting stop covers the units."],
+  ["advisory/equity-capital/index.html", "What this process declines", "Setups that fail the written tests are skipped. No bottom-calling, no all-in sizing, and no replacing the written stop with discretion in the moment."],
+  ["advisory/capital-formation/index.html", "How the rules are changed", "If the method changes, the method page gets a new revision date, and Practitioner and Guided clients receive an update note. There is no guarantee of return."],
+  ["advisory/divestitures/index.html", "Software and education", "Observer, Practitioner, and Guided. Trend King does not place trades for you. Payment and contracts only after counsel has reviewed the offer."],
+  ["reviews/index.html", "The public record", "The rules, the risk limits, the labelled hypotheticals, and the live log. Credentials are available on request."],
+  ["reviews/interviews/index.html", "How to read the numbers", "Hypothetical backtests sit next to their window, data source, engine, and a performance disclaimer. They are not live results."],
+  ["reviews/interviews/andean-precious-metals/index.html", "Live log", "Started 3 December 2026: a dated personal log, losses included. It is young. That is the point."],
+  ["reviews/interviews/ashley-black/index.html", "Hypothetical history", "Labelled backtests, shown next to their window, data source, engine, and a performance disclaimer. They are not live results."],
+  ["reviews/interviews/doosan-gridtech/index.html", "The tradition", "In the tradition of Richard Dennis, Bill Eckhardt, and the Turtle Traders experiment: rules can be written down and taught. That is public history, not an affiliation."],
+  ["press/index.html", "Updates", "Notes and updates about the rules, the live log, and the offer, when there is something to say."],
+  ["careers/index.html", "Careers", "Trend King is a personal project of Drew Kilburn. There are no open roles listed here."],
+  ["contact/index.html", "Contact", "Australia, [to confirm: city]. Email: [to confirm: contact email]. Legal entity: [to confirm: legal entity name]. Book a conversation to speak with the person who trades the rules."],
+  ["disclosures/index.html", "Disclosures", "Nothing on this site is an offer, personal financial advice, or a managed account. Licence or registration status: [to confirm: licence status. If none is held, this line will say so plainly]."],
+  ["terms/index.html", "Terms of Use", "Use of this site is subject to these terms. Nothing here is an offer to sell or a solicitation to buy securities or financial products, and nothing here is personal financial advice."],
+  ["privacy/index.html", "Privacy Policy", "Analytics may measure which pages are read. Advertising tags may measure outreach. You can opt out from the notice on any page."],
+  ["fraud-notice/index.html", "Fraud Notice", "Trend King will not ask you to move money, buy a gift card, or share a password by unexpected message. Confirm any request through the published contact details: [to confirm: contact email]."],
   ["anti-spam/index.html", "Anti-Spam Policy", "Commercial messages identify the sender and include a way to stop them."],
   ["acceptable-use/index.html", "Acceptable use", "Do not misuse this site, attempt to break into it, or scrape it in a way that degrades it for other readers."],
-  ["start/index.html", "Start a conversation", "Tell us the decision in front of you. A principal reads what you send. If the work is not one we would take, we say so."],
-  ["diligence/index.html", "Client login", "The client workspace is separate from this public site. This preview does not sign anyone in."],
-  ["perspectives/graded-before-it-falls-due/index.html", "The 2027 maturities are being graded this year, and the grades are getting worse.", "As of 27 November 2026. KBRA counts 350 sponsor-backed middle-market companies with 107 billion dollars of direct lending debt due in 2027, against 115 and 26.9 billion left in 2026."],
-  ["perspectives/priced-for-five-percent/index.html", "Loan defaults are forecast to more than double. The price of your next loan already assumes it.", "As of 24 November 2026. JPMorgan's credit analysts expect US leveraged loan defaults to reach 4.5 percent in 2027 and 4.75 percent in 2028, from 1.96 percent in October."],
-  ["perspectives/coverage-breaks-on-earnings-first/index.html", "A quarter off your earnings costs you twice what a rate rise does.", "As of 20 November 2026. A 100 basis point rise in base rates takes median interest coverage from 1.68 times to 1.55. A 25 percent fall in earnings takes it to 1.26."],
+  ["start/index.html", "Book a conversation", "This is a discussion about the rules and the offer, pending counsel's review. The person on the call is the person who trades the rules. It is not a managed account and not personal advice."],
+  ["diligence/index.html", "Live log", "A dated personal log, losses included, starting 3 December 2026. It is young. This public page is not a client login and does not sign anyone in."],
+  ["perspectives/graded-before-it-falls-due/index.html", "The live log started on 3 December 2026, and it includes losses.", "As of 3 December 2026. Drew Kilburn started trading these rules with his own capital on that date. The log is dated and young. It is not a multi-year live track record."],
+  ["perspectives/priced-for-five-percent/index.html", "A modest hypothetical return, shown next to a defined hypothetical drawdown.", "Hypothetical. Python backtest on the S&P 500 cash index, 1965 to 2026: 138 trades, 6.88% compound annual growth, -21.8% maximum drawdown. These figures are not live results."],
+  ["perspectives/coverage-breaks-on-earnings-first/index.html", "This is cash-index history, not futures. The two engines disagree slightly.", "The same rules on TradingView, over the same idea of the history: 134 trades, 18.36% maximum drawdown, 70.15% of trades profitable. Futures behave differently. That disagreement is part of the record."],
 ];
 
 for (const [rel, title, copy] of stubs) {
@@ -103,12 +107,12 @@ for (const [rel, title, copy] of stubs) {
   await mkdir(dirname(out), { recursive: true });
   const active = rel.startsWith("perspectives") ? "perspectives" : rel.startsWith("advisory") ? "advisory" : "";
   const body = `<main class="page">
-  <p class="label grey">Kadenwood Group</p>
+  <p class="label grey">Trend King</p>
   <h1>${title}</h1>
-  <div class="prose"><p>${copy}</p><p><a href="/start">Start a conversation</a></p></div>
+  <div class="prose"><p>${copy}</p><p><a href="/start">Book a conversation</a></p></div>
 </main>`;
   await writeFile(out, shell({
-    title: `${title} | Kadenwood Group`,
+    title: `${title} | Trend King`,
     description: copy,
     display: "64",
     active,
