@@ -984,3 +984,31 @@ body[data-page="firm"] .hero-split .display { max-width: 720px; }
 .site-header .btn-ghost:hover, .fold .btn-ghost:hover, .band.ink .btn-ghost:hover, .band.near .btn-ghost:hover, .band-flush .btn-ghost:hover, .site-footer .btn-ghost:hover, .menu .btn-ghost:hover, .consent .btn-ghost:hover, .hero-split .btn-ghost:hover { background: var(--color-aqua-dim); border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
 /* Eyebrows carrying the legacy inline grey take the teal accent. */
 .label[style*="color:#4a4f58"], .label[style*="color:#7c818a"] { color: var(--color-teal) !important; }
+
+
+/* Home hero: the chosen 15-word line needs a calmer size than the short display style. */
+.fold-copy .display.long {
+  max-width: 18em;
+  margin-top: 36px;
+  font-size: clamp(32px, 8.2vw, 42px);
+  line-height: 1.1;
+}
+.hero-sub {
+  max-width: 560px;
+  margin-top: 28px;
+  color: var(--color-silver);
+  font-size: 19px;
+  line-height: 1.6;
+}
+.hero-sub p + p { margin-top: 14px; }
+@media (min-width: 768px) {
+  .fold-copy .display.long {
+    max-width: 14.5em;
+    margin-top: 32px;
+    font-size: clamp(40px, 3.5vw, 58px);
+    line-height: 1.08;
+  }
+  .fold:has(.display.long) .fold-copy { max-width: 76%; }
+  .fold:has(.display.long),
+  .fold:has(.display.long) .fold-grid { min-height: 740px; }
+}
