@@ -40,7 +40,7 @@
   rotators.forEach(function (box) {
     var lines = Array.prototype.slice.call(box.querySelectorAll("p"));
     if (!lines.length) return;
-    var index = lines.length - 1;
+    var index = 0;
     lines.forEach(function (line, i) {
       line.classList.toggle("is-on", i === index);
     });
