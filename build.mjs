@@ -74,11 +74,11 @@ for (const file of files) {
 
 const stubs = [
   ["method/trend-filter/index.html", "The trend filter", "Long trades are considered only when the close is above its long-term average. If it is not, the setup is skipped. Trend King does not call bottoms."],
-  ["method/entry/index.html", "Entry on strength", "Entry is the first touch of a completed calendar-month high, with the close above its long-term average, filled at that close. Published rules cost the trades that do not fit."],
+  ["method/entry/index.html", "Entry on strength", "Entry is the first touch of a completed calendar-month high, with the close above its long-term average, filled at that close. Published rules mean passing on trades that do not fit them."],
   ["method/weights-and-cap/index.html", "Weights, adds and the cap", "Each unit is a share of equity set by the market's weight in the basket, not by a risk budget. Another unit is added on each later monthly-high signal, up to a set number of units, while total exposure stays under a cap."],
   ["method/shared-stop/index.html", "The shared stop and target", "One stop covers the whole campaign: the highest of each unit's fill price less a multiple of long-run average true range. There is no trailing stop. One profit target sits above the first fill, at a multiple of the same range."],
   ["method/declines/index.html", "What the rules decline", "Setups that fail the written tests are skipped. No bottom-calling, no all-in sizing, and no replacing the written stop with a judgement in the moment."],
-  ["method/revisions/index.html", "How the rules are changed", "If the method changes, the Method page gets a new version number and Practitioner and Guided users get an update note. No return is promised."],
+  ["method/revisions/index.html", "How the rules are changed", "If the method changes, the Method page gets a new revision date and Practitioner and Guided users get an update note. No return is promised."],
   ["method/software-and-education/index.html", "Software and education", "Observer, Practitioner and Guided. You run the rules in your own account. Trend King does not place trades for you. The paid tiers are not yet on sale."],
   ["public-record/index.html", "The public record", "The rules, the risk limits, the labelled hypothetical results and the live log. Credentials are available on request."],
   ["public-record/how-to-read/index.html", "How to read the numbers", "Tested results are hypothetical backtests. Each will sit next to its window, data source, engine, costs and exposure cap. They are not live results."],
