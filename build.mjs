@@ -73,19 +73,19 @@ for (const file of files) {
 }
 
 const stubs = [
-  ["advisory/sell-side-ma/index.html", "The trend filter", "Long trades are considered only when the close is above the 200-day average. If it is not, the setup is skipped. Trend King does not call bottoms."],
-  ["advisory/buy-side-ma/index.html", "Entry on strength", "Entry is the first touch of a completed calendar-month high aged 20 to 365 days, with the close above the 200-day average. Published rules cost the trades that do not fit."],
-  ["advisory/special-situations/index.html", "Units and the cap", "Risk is 3% of equity per unit, up to four units, with a 150% exposure cap. Adds are taken only after the market has moved in the trade's favour."],
-  ["advisory/debt-advisory/index.html", "The shared stop", "The initial stop is 6.5 times the 180-day average true range. The trail is a 10.5 times ATR(180) chandelier. One shared, ratcheting stop covers the units."],
-  ["advisory/equity-capital/index.html", "What the rules decline", "Setups that fail the written tests are skipped. No bottom-calling, no all-in sizing, and no replacing the written stop with a judgement in the moment."],
-  ["advisory/capital-formation/index.html", "How the rules are changed", "If the method changes, the Method page gets a new revision date and Practitioner and Guided users get an update note. No return is promised."],
-  ["advisory/divestitures/index.html", "Software and education", "Observer, Practitioner and Guided. You run the rules in your own account. Trend King does not place trades for you. The paid tiers are not yet on sale."],
-  ["reviews/index.html", "The public record", "The rules, the risk limits, the labelled hypothetical results and the live log. Credentials are available on request."],
-  ["reviews/interviews/index.html", "How to read the numbers", "Tested results are hypothetical backtests. Each will sit next to its window, data source, engine, costs and exposure cap. They are not live results."],
-  ["reviews/interviews/andean-precious-metals/index.html", "Live log", "Started 3 December 2026: a dated log kept by the founder, losses included. It is a running record, not a track record."],
-  ["reviews/interviews/ashley-black/index.html", "Hypothetical history", "Labelled backtests, each shown next to its window, data source, engine, costs and exposure cap. They are not live results. None is published yet."],
-  ["reviews/interviews/doosan-gridtech/index.html", "The tradition", "Drawn from the public history of Richard Dennis, Bill Eckhardt and the Turtle Traders experiment: rules can be written down and taught. That is history, not an affiliation."],
-  ["press/index.html", "Updates", "Notes on the rules, the live log and the offer, when there is something to say."],
+  ["method/trend-filter/index.html", "The trend filter", "Long trades are considered only when the close is above the 200-day average. If it is not, the setup is skipped. Trend King does not call bottoms."],
+  ["method/entry/index.html", "Entry on strength", "Entry is the first touch of a completed calendar-month high aged 20 to 365 days, with the close above the 200-day average. Published rules cost the trades that do not fit."],
+  ["method/units-and-cap/index.html", "Units and the cap", "Risk is 3% of equity per unit, up to four units, with a 150% exposure cap. Adds are taken only after the market has moved in the trade's favour."],
+  ["method/shared-stop/index.html", "The shared stop", "The initial stop is 6.5 times the 180-day average true range. The trail is a 10.5 times ATR(180) chandelier. One shared, ratcheting stop covers the units."],
+  ["method/declines/index.html", "What the rules decline", "Setups that fail the written tests are skipped. No bottom-calling, no all-in sizing, and no replacing the written stop with a judgement in the moment."],
+  ["method/revisions/index.html", "How the rules are changed", "If the method changes, the Method page gets a new revision date and Practitioner and Guided users get an update note. No return is promised."],
+  ["method/software-and-education/index.html", "Software and education", "Observer, Practitioner and Guided. You run the rules in your own account. Trend King does not place trades for you. The paid tiers are not yet on sale."],
+  ["public-record/index.html", "The public record", "The rules, the risk limits, the labelled hypothetical results and the live log. Credentials are available on request."],
+  ["public-record/how-to-read/index.html", "How to read the numbers", "Tested results are hypothetical backtests. Each will sit next to its window, data source, engine, costs and exposure cap. They are not live results."],
+  ["public-record/live-log/index.html", "Live log", "Started 3 December 2026: a dated log kept by the founder, losses included. It is a running record, not a track record."],
+  ["public-record/hypothetical-history/index.html", "Hypothetical history", "Labelled backtests, each shown next to its window, data source, engine, costs and exposure cap. They are not live results. None is published yet."],
+  ["public-record/tradition/index.html", "The tradition", "Drawn from the public history of Richard Dennis, Bill Eckhardt and the Turtle Traders experiment: rules can be written down and taught. That is history, not an affiliation."],
+  ["updates/index.html", "Updates", "Notes on the rules, the live log and the offer, when there is something to say."],
   ["careers/index.html", "Careers", "Trend King has no open roles listed here."],
   ["contact/index.html", "Contact", "Australia, [TODO: city]. Email: [TODO: contact email]. Legal entity: [TODO: legal entity name]. Request a conversation to speak with the founder, who trades the rules."],
   ["disclosures/index.html", "Disclosures", "Nothing on this site is an offer, personal financial advice, or a managed account. Licence or registration status: [TODO: licence status. If none is held, this line will say so plainly]."],
@@ -95,17 +95,17 @@ const stubs = [
   ["anti-spam/index.html", "Anti-Spam Policy", "Commercial messages identify the sender and include a way to stop them."],
   ["acceptable-use/index.html", "Acceptable use", "Do not misuse this site, attempt to break into it, or scrape it in a way that degrades it for other readers."],
   ["start/index.html", "Request a conversation", "A conversation about the rules, the record and how you would run them in your own account. The person on the call is the person who trades the rules. It is not a managed account and not personal advice."],
-  ["diligence/index.html", "Live log", "A dated log, losses included, starting 3 December 2026. It is a running record, not a track record. This page is not a login and does not sign anyone in."],
-  ["perspectives/graded-before-it-falls-due/index.html", "Live since 3 December 2026, losses included.", "As of 3 December 2026. Drew Kilburn began trading these rules with his own capital on that date. The log is dated and it lengthens with every trade. It is not a multi-year live record."],
-  ["perspectives/priced-for-five-percent/index.html", "Tested results will be published with their window, costs and exposure cap.", "Hypothetical. No tested results are published yet. When they are, each will be marked hypothetical, shown with its window, data source, engine, costs and exposure cap, and kept apart from the live log."],
-  ["perspectives/coverage-breaks-on-earnings-first/index.html", "Cash-index history, tested on two engines.", "The same rules were run on two engines over the same price history. They do not match trade for trade, because their data and fill models differ. Futures, costs and slippage will differ again in live trading."],
+  ["live-log/index.html", "Live log", "A dated log, losses included, starting 3 December 2026. It is a running record, not a track record. This page is not a login and does not sign anyone in."],
+  ["record/live-since-3-dec/index.html", "Live since 3 December 2026, losses included.", "As of 3 December 2026. Drew Kilburn began trading these rules with his own capital on that date. The log is dated and it lengthens with every trade. It is not a multi-year live record."],
+  ["record/tested-results/index.html", "Tested results will be published with their window, costs and exposure cap.", "Hypothetical. No tested results are published yet. When they are, each will be marked hypothetical, shown with its window, data source, engine, costs and exposure cap, and kept apart from the live log."],
+  ["record/two-engines/index.html", "Cash-index history, tested on two engines.", "The same rules were run on two engines over the same price history. They do not match trade for trade, because their data and fill models differ. Futures, costs and slippage will differ again in live trading."],
 ];
 
 for (const [rel, title, copy] of stubs) {
   const out = join(dist, rel);
   if (files.some((file) => relative(pagesDir, file) === rel)) continue;
   await mkdir(dirname(out), { recursive: true });
-  const active = rel.startsWith("perspectives") ? "perspectives" : rel.startsWith("advisory") ? "advisory" : "";
+  const active = rel.startsWith("record") ? "record" : rel.startsWith("method") ? "method" : "";
   const body = `<main class="page">
   <p class="label grey">Trend King</p>
   <h1>${title}</h1>
