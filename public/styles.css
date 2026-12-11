@@ -144,13 +144,13 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   color: var(--color-silver);
 }
 
-.site-nav a {
+.site-nav a:not(.btn) {
   color: var(--color-silver);
   text-decoration: none;
 }
 
-.site-nav a:hover,
-.site-nav a[aria-current="page"] { color: var(--color-paper); }
+.site-nav a:not(.btn):hover,
+.site-nav a:not(.btn)[aria-current="page"] { color: var(--color-paper); }
 
 .nav-actions {
   display: flex;
@@ -981,7 +981,7 @@ body[data-page="firm"] .hero-split .display { max-width: 720px; }
 /* Dark areas */
 .site-header, .fold, .band.ink, .band.near, .band-flush, .menu, .consent a, .h2.on-dark, .display { color: var(--color-on-dark); }
 .site-header .label, .fold .label, .band.ink .label, .band.near .label, .band-flush .label, .site-footer .label, .menu .label, .consent .label, .hero-split .label { color: var(--color-aqua); }
-.site-nav a[aria-current="page"], .footer-col a:hover { color: var(--color-aqua); }
+.site-nav a:not(.btn)[aria-current="page"], .footer-col a:hover { color: var(--color-aqua); }
 .site-header .btn-ghost, .fold .btn-ghost, .band.ink .btn-ghost, .band.near .btn-ghost, .band-flush .btn-ghost, .site-footer .btn-ghost, .menu .btn-ghost, .consent .btn-ghost, .hero-split .btn-ghost { border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
 .site-header .btn-ghost:hover, .fold .btn-ghost:hover, .band.ink .btn-ghost:hover, .band.near .btn-ghost:hover, .band-flush .btn-ghost:hover, .site-footer .btn-ghost:hover, .menu .btn-ghost:hover, .consent .btn-ghost:hover, .hero-split .btn-ghost:hover { background: var(--color-aqua-dim); border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
 /* Eyebrows carrying the legacy inline grey take the teal accent. */
