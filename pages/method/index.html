@@ -1,6 +1,6 @@
 <!--
 title: Method: how a trade is decided | Trend King
-description: The Trend King rules on one page: the trend filter, entry on strength, units and the exposure cap, one shared stop, and what the rules decline. Price and volatility maths, written down and dated.
+description: The Trend King rules on one page: the trend filter, entry on strength, basket weights and the exposure cap, one shared stop and target, and what the rules decline. Price and volatility maths, written down and dated.
 display: 86
 active: method
 -->
@@ -21,9 +21,9 @@ active: method
     <p class="label" style="color:#4a4f58;margin-top:48px">Four parts of the rule set</p>
     <div class="cap">
       <article><h3>The trend filter</h3><p>Long trades are considered only when the close is above its long-term average ([TODO: value from the Trend King rule note]). If it is not, the setup is skipped. Trend King does not call bottoms.</p></article>
-      <article><h3>Entry on strength</h3><p>Entry is the first touch of a completed calendar-month high aged [TODO: value from the Trend King rule note], with the close above its long-term average. That is a breakout from a settled monthly high, not a brand-new spike and not an old level revisited as noise.</p></article>
-      <article><h3>Units and the cap</h3><p>Risk is a set share of equity per unit ([TODO: value from the Trend King rule note]), up to a set number of units ([TODO: value from the Trend King rule note]), with a cap on total exposure ([TODO: value from the Trend King rule note]). Units are tranches of one long position, not separate trades. Adds are taken only after the market has moved in the trade's favour, in steps set by recent volatility ([TODO: value from the Trend King rule note]), and only while the cap has not been reached.</p></article>
-      <article><h3>The shared stop</h3><p>The initial stop is set from volatility ([TODO: value from the Trend King rule note]). The trail is a chandelier stop, also set from volatility ([TODO: value from the Trend King rule note]). One shared, ratcheting stop covers the units. It only moves in the trade's favour.</p></article>
+      <article><h3>Entry on strength</h3><p>Entry is the first touch of a completed calendar-month high aged [TODO: value from the Trend King rule note], with the close above its long-term average, filled at that close. That is a breakout from a settled monthly high, not a brand-new spike and not an old level revisited as noise.</p></article>
+      <article><h3>Weights, adds and the cap</h3><p>Each unit is a share of equity set by the market's weight in the basket ([TODO: value from the Trend King rule note]), not by a risk budget. Another unit is added on each later monthly-high signal, up to a set number of units ([TODO: value from the Trend King rule note]), while total exposure stays under a cap ([TODO: value from the Trend King rule note]).</p></article>
+      <article><h3>The shared stop and target</h3><p>One stop covers the whole campaign. It is the highest of each unit's fill price less a multiple of long-run average true range ([TODO: value from the Trend King rule note]), with the range taken from the prior bar. There is no trailing stop. One profit target sits above the first fill, at a multiple of the same range ([TODO: value from the Trend King rule note]).</p></article>
     </div>
   </section>
 
@@ -37,7 +37,7 @@ active: method
       </article>
       <article class="card">
         <h3 style="color:#f6f4f0;font-size:17px">No all-in sizing</h3>
-        <p style="color:#b9bcc2">Sizing beyond the unit limit or the exposure cap is declined. Risk is defined per unit, with a cap on units and on total exposure.</p>
+        <p style="color:#b9bcc2">Sizing beyond a market's basket weight, the unit limit or the exposure cap is declined. Size is set by basket weight, with a cap on units and on total exposure.</p>
       </article>
       <article class="card">
         <h3 style="color:#f6f4f0;font-size:17px">No discretion in the stop</h3>
