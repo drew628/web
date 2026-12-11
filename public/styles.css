@@ -361,7 +361,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
 .quote-actions { margin-top: 48px; }
 .quote-actions p { margin-top: 24px; font-size: 15px; line-height: 1.6; color: var(--color-silver); }
-.quote-actions a { color: var(--color-silver); }
+.quote-actions a:not(.btn) { color: var(--color-silver); }
 
 .research-head {
   display: grid;
