@@ -771,7 +771,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .site-nav { display: flex; }
   .menu-btn { display: none; }
   .fold-shade {
-    background: linear-gradient(90deg, var(--color-ink) 8%, rgba(11, 17, 19, 0.72) 42%, rgba(11, 17, 19, 0.28) 100%);
+    background: linear-gradient(90deg, var(--color-ink) 8%, rgba(11, 17, 19, 0.8) 42%, rgba(11, 17, 19, 0.28) 100%);
   }
 }
 
@@ -805,6 +805,30 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Home hero: black and white. Poster first, two stacked clips fade over it. */
+.fold-media .hero-bg,
+.fold-media .hero-video {
+  filter: grayscale(1) contrast(1.08);
+}
+/* The incoming clip fades in on top. The outgoing one stays opaque beneath it for the same 900 ms, then drops, so the picture never dips. */
+.fold-media { isolation: isolate; }
+.fold-media .hero-video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0s linear 900ms;
+  pointer-events: none;
+}
+.fold-media .hero-video.is-on {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 900ms ease;
+}
+/* The ::after layer repeats the .fold-shade gradient. With a live picture behind it the two stack to near-black, so the hero keeps one. */
+.fold-media:has(.hero-video)::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fold-media .hero-video { display: none; }
 }
 
 .vantage-img {
