@@ -73,12 +73,12 @@ for (const file of files) {
 }
 
 const stubs = [
-  ["method/trend-filter/index.html", "The trend filter", "Long trades are considered only when the close is above its long-term average ([TODO: value from the Trend King rule note]). If it is not, the setup is skipped. Trend King does not call bottoms."],
-  ["method/entry/index.html", "Entry on strength", "Entry is the first touch of a completed calendar-month high aged [TODO: value from the Trend King rule note], with the close above its long-term average, filled at that close. Published rules cost the trades that do not fit."],
-  ["method/weights-and-cap/index.html", "Weights, adds and the cap", "Each unit is a share of equity set by the market's weight in the basket ([TODO: value from the Trend King rule note]), not by a risk budget. Another unit is added on each later monthly-high signal, up to a set number of units ([TODO: value from the Trend King rule note]), while total exposure stays under a cap ([TODO: value from the Trend King rule note])."],
-  ["method/shared-stop/index.html", "The shared stop and target", "One stop covers the whole campaign: the highest of each unit's fill price less a multiple of long-run average true range ([TODO: value from the Trend King rule note]). There is no trailing stop. One profit target sits above the first fill, at a multiple of the same range ([TODO: value from the Trend King rule note])."],
+  ["method/trend-filter/index.html", "The trend filter", "Long trades are considered only when the close is above its long-term average. If it is not, the setup is skipped. Trend King does not call bottoms."],
+  ["method/entry/index.html", "Entry on strength", "Entry is the first touch of a completed calendar-month high, with the close above its long-term average, filled at that close. Published rules cost the trades that do not fit."],
+  ["method/weights-and-cap/index.html", "Weights, adds and the cap", "Each unit is a share of equity set by the market's weight in the basket, not by a risk budget. Another unit is added on each later monthly-high signal, up to a set number of units, while total exposure stays under a cap."],
+  ["method/shared-stop/index.html", "The shared stop and target", "One stop covers the whole campaign: the highest of each unit's fill price less a multiple of long-run average true range. There is no trailing stop. One profit target sits above the first fill, at a multiple of the same range."],
   ["method/declines/index.html", "What the rules decline", "Setups that fail the written tests are skipped. No bottom-calling, no all-in sizing, and no replacing the written stop with a judgement in the moment."],
-  ["method/revisions/index.html", "How the rules are changed", "If the method changes, the Method page gets a new revision date and Practitioner and Guided users get an update note. No return is promised."],
+  ["method/revisions/index.html", "How the rules are changed", "If the method changes, the Method page gets a new version number and Practitioner and Guided users get an update note. No return is promised."],
   ["method/software-and-education/index.html", "Software and education", "Observer, Practitioner and Guided. You run the rules in your own account. Trend King does not place trades for you. The paid tiers are not yet on sale."],
   ["public-record/index.html", "The public record", "The rules, the risk limits, the labelled hypothetical results and the live log. Credentials are available on request."],
   ["public-record/how-to-read/index.html", "How to read the numbers", "Tested results are hypothetical backtests. Each will sit next to its window, data source, engine, costs and exposure cap. They are not live results."],
@@ -87,18 +87,18 @@ const stubs = [
   ["public-record/tradition/index.html", "The tradition", "Drawn from the public history of Richard Dennis, Bill Eckhardt and the Turtle Traders experiment: rules can be written down and taught. That is history, not an affiliation."],
   ["updates/index.html", "Updates", "Notes on the rules, the live log and the offer, when there is something to say."],
   ["careers/index.html", "Careers", "Trend King has no open roles listed here."],
-  ["contact/index.html", "Contact", "Australia, [TODO: city]. Email: [TODO: contact email]. Legal entity: [TODO: legal entity name]. Request a conversation to speak with the founder."],
-  ["disclosures/index.html", "Disclosures", "Nothing on this site is an offer, personal financial advice, or a managed account. Licence or registration status: [TODO: licence status. If none is held, this line will say so plainly]."],
+  ["contact/index.html", "Contact", "Trend King is run from Australia. Request a conversation to speak with the founder."],
+  ["disclosures/index.html", "Disclosures", "Nothing on this site is an offer, personal financial advice, or a managed account. Trend King provides general information only."],
   ["terms/index.html", "Terms of Use", "Use of this site is subject to these terms. Nothing here is an offer to sell or a solicitation to buy securities or financial products, and nothing here is personal financial advice."],
   ["privacy/index.html", "Privacy Policy", "Analytics may measure which pages are read. Advertising tags may measure outreach. You can opt out from the notice on any page."],
-  ["fraud-notice/index.html", "Fraud Notice", "Trend King will not ask you to move money, buy a gift card, or share a password by unexpected message. Confirm any request through the published contact details: [TODO: contact email]."],
+  ["fraud-notice/index.html", "Fraud Notice", "Trend King will not ask you to move money, buy a gift card, or share a password by unexpected message. If you are unsure, do not act on it. Request a conversation through this site to check."],
   ["anti-spam/index.html", "Anti-Spam Policy", "Commercial messages identify the sender and include a way to stop them."],
   ["acceptable-use/index.html", "Acceptable use", "Do not misuse this site, attempt to break into it, or scrape it in a way that degrades it for other readers."],
   ["start/index.html", "Request a conversation", "A conversation about the rules, the record and how you would run them in your own account. It is not a managed account and not personal advice."],
   ["live-log/index.html", "Live log", "A dated log of the system's signals, opened 11 December 2026. It records signals, not trades, and no trades have been logged yet. It is a running record, not a track record. This page is not a login and does not sign anyone in."],
   ["record/live-log/index.html", "Signal log opened 11 December 2026.", "As of 11 December 2026. A dated log of the system's signals opened on that date. It records signals, not trades, and no trades have been logged yet. When trades are logged, the losses will be included. It is not a live-money record."],
   ["record/tested-results/index.html", "Tested results will be published with their window, costs and exposure cap.", "Hypothetical. No tested results are published yet. When they are, each will be marked hypothetical, shown with its window, data source, engine, costs and exposure cap, and kept apart from the live log."],
-  ["record/two-engines/index.html", "Cash-index history, tested on two engines.", "The same rules were run on two engines over the same price history. They do not match trade for trade, because their data and fill models differ. Futures, costs and slippage will differ again in live trading."],
+  ["record/two-engines/index.html", "Price history, mostly cash indices, tested on two engines.", "The same rules were run on two engines over the same price history. They do not match trade for trade, because their data and fill models differ. Futures, costs and slippage will differ again in live trading."],
 ];
 
 for (const [rel, title, copy] of stubs) {

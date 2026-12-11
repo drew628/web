@@ -755,7 +755,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
 @media (min-width: 1024px) {
   .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .footer-top { grid-template-columns: 2fr 1fr 1.2fr 1fr 1fr; }
+  .footer-top { grid-template-columns: 2fr 1fr 1.2fr 1fr; }
   .legal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .people { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
   .fold { min-height: 683px; }
