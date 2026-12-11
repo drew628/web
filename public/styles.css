@@ -10,6 +10,7 @@
   --color-white: #fff;
   --color-on-dark: #e7eeef;
   --color-teal: #2b8f86;
+  --color-teal-ink: #257c75; /* darker teal for small teal text on light backgrounds (4.53:1 on paper, 4.98:1 on white) */
   --color-aqua: #7ee0d4;
   --color-aqua-dim: rgba(126, 224, 212, 0.14);
   --color-gold: #c9a96e;
@@ -968,9 +969,10 @@ body[data-page="firm"] .hero-split .display { max-width: 720px; }
 }
 
 /* Palette: Written Rule accents. Light sections keep light backgrounds; dark areas use the ink palette. */
-.label { color: var(--color-teal); }
+.label { color: var(--color-teal-ink); }
 .cases li { border-top-color: var(--color-teal); }
-.inline-links a, .cases h3 a:hover, .row-link:hover, .story:hover h3 { color: var(--color-teal); }
+.inline-links a { color: var(--color-teal-ink); }
+.cases h3 a:hover, .row-link:hover, .story:hover h3 { color: var(--color-teal); }
 .btn { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-gold-ink); }
 .btn:hover { background: var(--color-gold-soft); border-color: var(--color-gold-soft); color: var(--color-gold-ink); }
 .btn-ghost { background: transparent; border-color: var(--color-teal); color: var(--color-teal); }
@@ -983,7 +985,10 @@ body[data-page="firm"] .hero-split .display { max-width: 720px; }
 .site-header .btn-ghost, .fold .btn-ghost, .band.ink .btn-ghost, .band.near .btn-ghost, .band-flush .btn-ghost, .site-footer .btn-ghost, .menu .btn-ghost, .consent .btn-ghost, .hero-split .btn-ghost { border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
 .site-header .btn-ghost:hover, .fold .btn-ghost:hover, .band.ink .btn-ghost:hover, .band.near .btn-ghost:hover, .band-flush .btn-ghost:hover, .site-footer .btn-ghost:hover, .menu .btn-ghost:hover, .consent .btn-ghost:hover, .hero-split .btn-ghost:hover { background: var(--color-aqua-dim); border-color: rgba(126, 224, 212, 0.4); color: var(--color-aqua); }
 /* Eyebrows carrying the legacy inline grey take the teal accent. */
-.label[style*="color:#4a4f58"], .label[style*="color:#7c818a"] { color: var(--color-teal) !important; }
+.label[style*="color:#4a4f58"], .label[style*="color:#7c818a"] { color: var(--color-teal-ink) !important; }
+/* Dark bands keep the original teal where a legacy inline grey is forced to teal. */
+.site-header .label[style*="color:#4a4f58"], .fold .label[style*="color:#4a4f58"], .band.ink .label[style*="color:#4a4f58"], .band.near .label[style*="color:#4a4f58"], .band-flush .label[style*="color:#4a4f58"], .site-footer .label[style*="color:#4a4f58"], .menu .label[style*="color:#4a4f58"], .consent .label[style*="color:#4a4f58"], .hero-split .label[style*="color:#4a4f58"],
+.site-header .label[style*="color:#7c818a"], .fold .label[style*="color:#7c818a"], .band.ink .label[style*="color:#7c818a"], .band.near .label[style*="color:#7c818a"], .band-flush .label[style*="color:#7c818a"], .site-footer .label[style*="color:#7c818a"], .menu .label[style*="color:#7c818a"], .consent .label[style*="color:#7c818a"], .hero-split .label[style*="color:#7c818a"] { color: var(--color-teal) !important; }
 
 
 /* Home hero: the chosen 15-word line needs a calmer size than the short display style. */
