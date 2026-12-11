@@ -119,4 +119,55 @@ for (const [rel, title, copy] of stubs) {
   }, body));
 }
 
+// Old routes. Render keeps files from earlier deploys, so each old path is written
+// as a small redirect page. That replaces the stale file at the same path.
+const redirects = [
+  ["investments", "method"],
+  ["advisory", "offer"],
+  ["advisory/sell-side-ma", "method/trend-filter"],
+  ["advisory/buy-side-ma", "method/entry"],
+  ["advisory/special-situations", "method/weights-and-cap"],
+  ["advisory/debt-advisory", "method/shared-stop"],
+  ["advisory/equity-capital", "method/declines"],
+  ["advisory/capital-formation", "method/revisions"],
+  ["advisory/divestitures", "method/software-and-education"],
+  ["business-development", "testing"],
+  ["perspectives", "record"],
+  ["perspectives/graded-before-it-falls-due", "record/live-log"],
+  ["perspectives/priced-for-five-percent", "record/tested-results"],
+  ["perspectives/coverage-breaks-on-earnings-first", "record/two-engines"],
+  ["reviews", "public-record"],
+  ["reviews/interviews", "public-record/how-to-read"],
+  ["reviews/interviews/andean-precious-metals", "public-record/live-log"],
+  ["reviews/interviews/ashley-black", "public-record/hypothetical-history"],
+  ["reviews/interviews/doosan-gridtech", "public-record/tradition"],
+  ["press", "updates"],
+  ["diligence", "live-log"],
+  ["record/live-since-3-dec", "record/live-log"],
+  ["method/units-and-cap", "method/weights-and-cap"],
+];
+
+for (const [from, to] of redirects) {
+  const target = "/" + to + "/";
+  const out = join(dist, from, "index.html");
+  await mkdir(dirname(out), { recursive: true });
+  await writeFile(out, [
+    "<!DOCTYPE html>",
+    '<html lang="en">',
+    "<head>",
+    '  <meta charset="utf-8">',
+    "  <title>Moved | Trend King</title>",
+    '  <meta name="robots" content="noindex">',
+    '  <link rel="canonical" href="' + target + '">',
+    '  <meta http-equiv="refresh" content="0; url=' + target + '">',
+    "</head>",
+    "<body>",
+    '  <p>This page has moved to <a href="' + target + '">' + target + "</a>.</p>",
+    '  <script>location.replace("' + target + '");<\/script>',
+    "</body>",
+    "</html>",
+    "",
+  ].join("\n"));
+}
+
 console.log(`Built ${files.length} pages and ${stubs.length} linked pages into dist/`);
