@@ -73,10 +73,10 @@ for (const file of files) {
 }
 
 const stubs = [
-  ["method/trend-filter/index.html", "The trend filter", "Long trades are considered only when the close is above the 200-day average. If it is not, the setup is skipped. Trend King does not call bottoms."],
-  ["method/entry/index.html", "Entry on strength", "Entry is the first touch of a completed calendar-month high aged 20 to 365 days, with the close above the 200-day average. Published rules cost the trades that do not fit."],
-  ["method/units-and-cap/index.html", "Units and the cap", "Risk is 3% of equity per unit, up to four units, with a 150% exposure cap. Adds are taken only after the market has moved in the trade's favour."],
-  ["method/shared-stop/index.html", "The shared stop", "The initial stop is 6.5 times the 180-day average true range. The trail is a 10.5 times ATR(180) chandelier. One shared, ratcheting stop covers the units."],
+  ["method/trend-filter/index.html", "The trend filter", "Long trades are considered only when the close is above its long-term average ([TODO: value from the Trend King rule note]). If it is not, the setup is skipped. Trend King does not call bottoms."],
+  ["method/entry/index.html", "Entry on strength", "Entry is the first touch of a completed calendar-month high aged [TODO: value from the Trend King rule note], with the close above its long-term average. Published rules cost the trades that do not fit."],
+  ["method/units-and-cap/index.html", "Units and the cap", "Risk is a set share of equity per unit ([TODO: value from the Trend King rule note]), up to a set number of units ([TODO: value from the Trend King rule note]), with a cap on total exposure ([TODO: value from the Trend King rule note]). Adds are taken only after the market has moved in the trade's favour."],
+  ["method/shared-stop/index.html", "The shared stop", "The initial stop is set from volatility ([TODO: value from the Trend King rule note]). The trail is a chandelier stop, also set from volatility ([TODO: value from the Trend King rule note]). One shared, ratcheting stop covers the units."],
   ["method/declines/index.html", "What the rules decline", "Setups that fail the written tests are skipped. No bottom-calling, no all-in sizing, and no replacing the written stop with a judgement in the moment."],
   ["method/revisions/index.html", "How the rules are changed", "If the method changes, the Method page gets a new revision date and Practitioner and Guided users get an update note. No return is promised."],
   ["method/software-and-education/index.html", "Software and education", "Observer, Practitioner and Guided. You run the rules in your own account. Trend King does not place trades for you. The paid tiers are not yet on sale."],
